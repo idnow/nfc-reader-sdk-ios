@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "NFCReader",
     platforms: [
-        .iOS(.v14)
+        .iOS(.v15)
     ],
     products: [
         .library(
@@ -19,8 +19,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "NFCReaderLibrary",
-            url: "https://github.com/idnow/nfc-reader-sdk-ios/releases/download/1.5.3/NFCReader.xcframework.zip",
-            checksum: "f804933b76fd32cd6e5e25e2075c2aa10c01e005f9382e1961647fb1956b5b3a"
+            url: "https://github.com/idnow/nfc-reader-sdk-ios/releases/download/1.6.0/NFCReader.xcframework.zip",
+            checksum: "168a8b193c32271551925ed4fadf3757fc8146d68db1f0d019531f55b24248c6"
         ),
         .target(
              // Main target which contains both NFCReader and the OpenSSL dependency. Automatically downloaded when client fetch NFCReader.

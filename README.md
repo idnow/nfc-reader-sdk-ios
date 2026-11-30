@@ -13,7 +13,7 @@ The SDK can operate in two modes:
 
 | | |
 |---|---|
-| Platform | iOS 14.0+ |
+| Platform | iOS 15.0+ |
 | Language | Swift 5.9+ |
 | Device | A physical iPhone with NFC (iPhone 7 and later). The NFC chip is **not** available in the iOS Simulator. |
 | Distribution | Swift Package Manager (binary XCFramework) |

@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.6.0] - 2026-11-27
+### Added
+- Send `accessProtocol` to NFC Service
+### Changed
+- **Breaking:** the minimum supported iOS version is now 15.0 (previously 14.0)
+- **Breaking:** removed `ReadingError.mandatoryFileMissing`; added `ReadingError.unrecoverable(reason:dataGroup:statusWord:cause:)` and the public `TerminalReason` enum. Replace `.mandatoryFileMissing` matches with `.unrecoverable` (check `reason == .mandatoryFileMissing` for the previous meaning); exhaustive switches over `ReadingError` must be updated
+- An unreadable `EF.SOD` now aborts the session instead of ending as a retryable error: access denied aborts immediately, and a `EF.SOD` that cannot be parsed or read aborts after 3 consecutive attempts
+- In remote mode the abort `detail` now names the reason: `SOD_FILE_MISSING` (previously `ABORTED`), `SOD_ACCESS_DENIED`, `SOD_UNPARSABLE`, `SOD_UNREADABLE` (`cause` stays `READER_ERROR`)
+### Added
+- Faster data-group reads with extended-length READ BINARY when the chip declares its buffer size in EF.ATR/INFO, with automatic fallback to short reads
+### Fixed
+- Secure messaging DO'97' encoding of Le values between 257 and 4095
+- Read files larger than 32 KB with the odd INS READ BINARY (B1) past offset 0x7FFF
+- Stop response chaining on 6100 instead of sending GET RESPONSE without Le
+- Fail and recover instead of looping when a chip returns an empty READ BINARY chunk
+- Accept 6282 (end of file) with data on READ BINARY and read files shorter than 8 bytes
+- Verify and decrypt secure messaging responses that carry a warning or error status word instead of passing them through
+
 ## [1.5.3] - 2026-10-26
 ### Fixed
 - Restore the correct eMRTD application selection order for BAC (the application is now selected before BAC authentication)
